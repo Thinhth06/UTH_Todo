@@ -1,3 +1,4 @@
+/* Kiểu chữ MaterialTheme. Các thông số fontSize/fontWeight trực tiếp trong View có thể ghi đè theme. */
 package com.example.baitap_tuan_4_uthtodo.ui.theme
 
 import androidx.compose.material3.Typography

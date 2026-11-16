@@ -1,3 +1,8 @@
+/*
+CÁC COMPOSABLE NHẬN DIỆN ỨNG DỤNG
+UthAppIcon vẽ icon checklist; UthTextLogo vẽ chữ UTH Todo; UthFullBrand ghép hai phần.
+size và Modifier cho phép các màn dùng lại cùng một logo với kích thước khác nhau.
+*/
 package com.example.baitap_tuan_4_uthtodo
 
 import androidx.compose.foundation.background

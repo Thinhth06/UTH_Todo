@@ -1,3 +1,7 @@
+/*
+VIEW GIỚI THIỆU TÍNH NĂNG
+Dùng TodoOnboardingData để hiện các trang hướng dẫn và điều hướng khi người dùng tiếp tục.
+*/
 package com.example.baitap_tuan_4_uthtodo
 
 import androidx.compose.foundation.ExperimentalFoundationApi

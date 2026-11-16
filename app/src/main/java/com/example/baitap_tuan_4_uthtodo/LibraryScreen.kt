@@ -1,3 +1,7 @@
+/*
+VIEW CỦA BÀI QUẢN LÝ THƯ VIỆN
+Dựng màn thư viện và thao tác với LibraryModels. Route bai2_library nằm trong MainActivity.
+*/
 package com.example.baitap_tuan_4_uthtodo
 
 import androidx.compose.foundation.background

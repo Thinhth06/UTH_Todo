@@ -1,4 +1,14 @@
+/*
+CỬA VÀO ỨNG DỤNG VÀ ĐIỀU HƯỚNG CẤP APP
+onCreate -> setContent -> AppNavigation -> NavHost.
+start hiện logo, auth_login hiện trang chào, auth_email hiện form email, home mở TaskFlow.
+NavController giữ lịch sử màn hình. navigate đi tới route; popBackStack quay lại.
+TaskFlow có NavHost riêng cho Trang chủ, Danh sách, Thêm/Sửa, Chi tiết và Thông báo.
+Callback Facebook nhận kết quả từ SDK rồi chuyển về màn xác thực.
+*/
 package com.example.baitap_tuan_4_uthtodo
+
+/** Activity gốc: nạp theme và khởi chạy AppNavigation; không chứa nghiệp vụ API. */
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -13,19 +23,45 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.baitap_tuan_4_uthtodo.ui.theme.Baitap_tuan_4_uthtodoTheme
+import android.content.Intent
+import com.facebook.CallbackManager
 
+object FacebookLoginCallback {
+    val manager: CallbackManager by lazy {
+        CallbackManager.Factory.create()
+    }
+}
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             Baitap_tuan_4_uthtodoTheme {
-                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
                     AppNavigation()
                 }
             }
         }
     }
+
+    @Deprecated("Facebook SDK activity result callback")
+    override fun onActivityResult(
+        requestCode: Int,
+        resultCode: Int,
+        data: Intent?
+    ) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        FacebookLoginCallback.manager.onActivityResult(
+            requestCode,
+            resultCode,
+            data
+        )
+    }
 }
+
 
 @androidx.compose.runtime.Composable
 fun AppNavigation() {
@@ -52,7 +88,7 @@ fun AppNavigation() {
         composable("auth_register") { AuthRegisterScreen(navController) }
 
         // --- MÀN HÌNH TRANG CHỦ ---
-        composable("home") { HomeScreen(navController) }
+        composable("home") { TaskFlow(onSettings = { navController.navigate("profile") }) }
 
         // --- MÀN HÌNH HỒ SƠ ---
         composable("profile") { ProfileScreen(navController) }

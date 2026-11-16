@@ -1,3 +1,7 @@
+/*
+MODEL CỦA BÀI QUẢN LÝ THƯ VIỆN
+Các lớp sách/người dùng và thao tác mượn thuộc bài thư viện, được LibraryScreen sử dụng.
+*/
 package com.example.baitap_tuan_4_uthtodo
 
 

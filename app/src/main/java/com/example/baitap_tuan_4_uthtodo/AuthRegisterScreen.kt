@@ -1,3 +1,10 @@
+/*
+VIEW ĐĂNG KÝ FIREBASE
+Nhận dữ liệu tên/email/mật khẩu; createUserWithEmailAndPassword tạo tài khoản.
+Google/Facebook cũng có callback xác thực tương tự màn đăng nhập.
+Đăng ký thành công đi tới route home. Các thao tác mạng chạy bất đồng bộ.
+Đọc MainActivity để xem route auth_register được khai báo ở đâu.
+*/
 package com.example.baitap_tuan_4_uthtodo
 
 import android.app.Activity
@@ -30,6 +37,11 @@ import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import com.google.firebase.analytics.FirebaseAnalytics
+import com.facebook.FacebookCallback
+import com.facebook.FacebookException
+import com.facebook.login.LoginManager
+import com.facebook.login.LoginResult
+import com.google.firebase.auth.FacebookAuthProvider
 @Composable
 fun AuthRegisterScreen(navController: NavController) {
     val context = LocalContext.current
@@ -41,6 +53,73 @@ fun AuthRegisterScreen(navController: NavController) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(false) }
+
+
+    DisposableEffect(Unit) {
+        val loginManager = LoginManager.getInstance()
+
+        loginManager.registerCallback(
+            FacebookLoginCallback.manager,
+            object : FacebookCallback<LoginResult> {
+
+                override fun onSuccess(result: LoginResult) {
+                    val credential =
+                        FacebookAuthProvider.getCredential(
+                            result.accessToken.token
+                        )
+
+                    isLoading = true
+
+                    auth.signInWithCredential(credential)
+                        .addOnCompleteListener { task ->
+                            isLoading = false
+
+                            if (task.isSuccessful) {
+                                Toast.makeText(
+                                    context,
+                                    "Đăng nhập Facebook thành công!",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+
+                                navController.navigate("home") {
+                                    popUpTo("auth_register") {
+                                        inclusive = true
+                                    }
+                                }
+                            } else {
+                                Toast.makeText(
+                                    context,
+                                    "Lỗi Firebase: ${task.exception?.localizedMessage}",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            }
+                        }
+                }
+
+                override fun onCancel() {
+                    Toast.makeText(
+                        context,
+                        "Bạn đã hủy đăng nhập Facebook",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+
+                override fun onError(error: FacebookException) {
+                    Toast.makeText(
+                        context,
+                        "Lỗi Facebook: ${error.localizedMessage}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        )
+
+        onDispose {
+            loginManager.unregisterCallback(
+                FacebookLoginCallback.manager
+            )
+        }
+    }
 
     // Launcher cho Google Login
     val launcher = rememberLauncherForActivityResult(
@@ -217,16 +296,44 @@ fun AuthRegisterScreen(navController: NavController) {
 
         // Nút Facebook
         OutlinedButton(
-            onClick = { Toast.makeText(context, "Cần cấu hình App ID trên Meta Developer", Toast.LENGTH_SHORT).show() },
-            modifier = Modifier.fillMaxWidth().height(50.dp),
+            onClick = {
+                val activity = context as? Activity
+                if (activity != null && !isLoading) {
+                    LoginManager.getInstance()
+                        .logInWithReadPermissions(
+                            activity,
+                            listOf("public_profile", "email")
+                        )
+                } else if (activity == null) {
+                    Toast.makeText(
+                        context,
+                        "Không thể mở Facebook Login",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp),
             shape = RoundedCornerShape(25.dp),
-            colors = ButtonDefaults.outlinedButtonColors(containerColor = Color(0xFF1877F2))
+            enabled = !isLoading,
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = Color(0xFF1877F2)
+            )
         ) {
-            Text(text = "f", fontWeight = FontWeight.Bold, color = Color.White, fontSize = 18.sp)
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(text = "Facebook", color = Color.White)
-        }
+            Text(
+                text = "f",
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                fontSize = 18.sp
+            )
 
+            Spacer(modifier = Modifier.width(8.dp))
+
+            Text(
+                text = "Facebook", color = Color.White
+            )
+        }
         Spacer(modifier = Modifier.height(24.dp))
 
         // Chuyển sang màn hình Đăng nhập

@@ -1,3 +1,4 @@
+/* Bọc nội dung app bằng MaterialTheme để các nút, chữ và ô nhập lấy màu/kiểu chữ thống nhất. */
 package com.example.baitap_tuan_4_uthtodo.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme

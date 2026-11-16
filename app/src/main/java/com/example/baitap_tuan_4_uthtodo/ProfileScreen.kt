@@ -1,3 +1,9 @@
+/*
+VIEW HỒ SƠ NGƯỜI DÙNG
+Lấy thông tin từ FirebaseAuth.currentUser để hiện tên/email/avatar.
+Nút Đăng xuất gọi FirebaseAuth.signOut rồi điều hướng về start.
+StatCard chỉ dựng ô thống kê; cần đọc nguồn của từng số liệu trước khi giải thích.
+*/
 package com.example.baitap_tuan_4_uthtodo
 
 import androidx.compose.foundation.background
@@ -24,9 +30,11 @@ fun ProfileScreen(navController: NavController) {
     val auth = FirebaseAuth.getInstance()
     val currentUser = auth.currentUser
     
-    val displayName = "Hữu Thịnh"
-    val email = currentUser?.email ?: "tht12306@gmail.com"
-    val initials = "HT"
+    val email = currentUser?.email ?: "Chưa đăng nhập"
+    val displayName = currentUser?.displayName?.takeIf { it.isNotBlank() }
+        ?: currentUser?.email?.substringBefore("@")?.replace('.', ' ')?.replace('_', ' ')
+        ?: "Khách"
+    val initials = accountInitials(displayName)
 
     Scaffold(
         topBar = {

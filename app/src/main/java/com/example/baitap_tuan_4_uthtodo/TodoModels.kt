@@ -1,4 +1,11 @@
+/*
+MODEL CỦA BÀI ONBOARDING
+TodoItem/TodoOnboardingData mô tả các trang hướng dẫn sử dụng ban đầu.
+Công việc của API được biểu diễn bằng SmartTask trong TaskRepository.kt.
+*/
 package com.example.baitap_tuan_4_uthtodo
+
+/** Các data class và enum dùng chung giữa API, Repository, ViewModel và Compose UI. */
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.List

@@ -1,3 +1,8 @@
+/*
+VIEW MÀN KHỞI ĐỘNG
+Hiện logo UTH Todo và phiên bản. Dùng UthFullBrand trong UthBrandComponents.
+Việc chờ 2,5 giây và chuyển màn nằm trong MainActivity, vì đó là quyết định navigation.
+*/
 package com.example.baitap_tuan_4_uthtodo
 
 import androidx.compose.foundation.background
